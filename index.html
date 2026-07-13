@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -34,6 +35,7 @@
             }
         }
     </script>
+    
     <style>
         /* Custom Styles for Modals and Animations */
         body { -webkit-font-smoothing: antialiased; }
@@ -41,23 +43,6 @@
         .modal-content { transition: transform 0.3s ease-out; transform: scale(0.95); }
         .modal.active { opacity: 1; pointer-events: auto; }
         .modal.active .modal-content { transform: scale(1); }
-        
-        .official-doc {
-            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
-            background-color: #fdfbf7;
-        }
-        .stamp {
-            border: 4px solid #b91c1c;
-            color: #b91c1c;
-            border-radius: 50%;
-            padding: 10px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 0.8rem;
-            transform: rotate(-15deg);
-            opacity: 0.8;
-            display: inline-block;
-        }
         
         /* Message Box */
         #msg-box {
@@ -104,7 +89,6 @@
     <!-- Hero Section -->
     <div class="relative bg-slate-900 text-white">
         <div class="absolute inset-0 overflow-hidden">
-            <!-- Adjusted image to show rubble/disaster but maintain aesthetic -->
             <img src="https://images.unsplash.com/photo-1606114259742-881e5927eb84?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Ruins" class="w-full h-full object-cover opacity-40">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/70 to-transparent"></div>
         </div>
@@ -139,7 +123,6 @@
                 <!-- Package 1: Food -->
                 <div class="bg-white rounded-3xl shadow-lg shadow-sky-100/50 border border-sky-50 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
                     <div class="h-52 bg-slate-200 relative overflow-hidden group">
-                        <!-- Better Food Pack Image -->
                         <img src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Food Delivery" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
@@ -156,7 +139,6 @@
                 <div class="bg-white rounded-3xl shadow-lg shadow-sky-100/50 border border-sky-50 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col relative">
                     <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md border border-red-400" id="badge-urgent">Más Urgente</div>
                     <div class="h-52 bg-slate-200 relative overflow-hidden group">
-                        <!-- Better Tent Image -->
                         <img src="https://images.unsplash.com/photo-1588684534720-33bfa8617d59?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Relief Tent" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
@@ -187,7 +169,6 @@
                 <!-- Package 4: Children -->
                 <div class="bg-white rounded-3xl shadow-lg shadow-sky-100/50 border border-sky-50 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
                     <div class="h-52 bg-slate-200 relative overflow-hidden group">
-                        <!-- Emotional child image -->
                         <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Children Support" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
@@ -215,11 +196,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 
-                <!-- Images Grid (Updated with great field photos) -->
+                <!-- Images Grid -->
                 <div class="grid grid-cols-2 gap-4">
                     <div class="space-y-4">
                         <img src="https://images.unsplash.com/photo-1593113589914-075568e0edce?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Aid Distribution" class="w-full h-64 object-cover rounded-3xl shadow-md border border-slate-100">
-                        <!-- Charity Box Image -->
                         <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Aid Boxes" class="w-full h-48 object-cover rounded-3xl shadow-md border border-slate-100">
                     </div>
                     <div class="space-y-4 pt-12">
@@ -393,44 +373,14 @@
 
     <!-- CERTIFICATE OF INCORPORATION MODAL -->
     <div id="modal-cert" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 opacity-0 pointer-events-none modal backdrop-blur-sm px-4">
-        <div class="modal-content official-doc border-8 border-double border-slate-300 rounded-lg shadow-2xl max-w-2xl w-full p-8 md:p-12 relative overflow-hidden">
-            <button onclick="closeModal('modal-cert')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-2xl"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-content bg-transparent max-w-3xl w-full relative flex flex-col items-center">
+            <!-- Close Button positioned outside the image -->
+            <button onclick="closeModal('modal-cert')" class="absolute -top-12 right-0 text-white hover:text-slate-300 text-3xl z-20 transition-colors drop-shadow-md">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
             
-            <div class="text-center font-serif text-slate-800 relative z-10">
-                <div class="flex justify-center mb-6">
-                    <!-- Spanish Flag & Emblem Mockup -->
-                    <div class="flex items-center gap-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" class="w-20 h-auto shadow-md border border-slate-400"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Escudo_de_Espa%C3%B1a_%28mazonado%29.svg/800px-Escudo_de_Espa%C3%B1a_%28mazonado%29.svg.png" alt="Escudo" class="h-16 drop-shadow-md">
-                    </div>
-                </div>
-                <h2 class="text-2xl font-bold uppercase tracking-widest mb-1">Ministerio del Interior</h2>
-                <h3 class="text-sm uppercase tracking-widest text-slate-500 mb-8">Gobierno de España</h3>
-                
-                <h1 class="text-3xl md:text-4xl font-extrabold text-black mb-10 border-b-2 border-slate-300 inline-block pb-2">Certificado de Inscripción</h1>
-                
-                <p class="text-lg leading-relaxed text-justify mb-8 font-medium">
-                    Por el presente documento, se certifica y hace constar oficialmente que la entidad denominada <strong class="text-black text-xl">"FARAH Relief"</strong> ha sido debidamente inscrita en el Registro Nacional de Asociaciones, cumpliendo con la Ley Orgánica 1/2002, de 22 de marzo, reguladora del Derecho de Asociación.
-                </p>
-                
-                <div class="bg-white/60 border border-slate-300 p-6 text-left mb-8 rounded shadow-inner font-sans">
-                    <p class="mb-3 text-slate-700"><strong>Número Nacional de Registro:</strong> <span class="font-mono font-bold">624591</span></p>
-                    <p class="mb-3 text-slate-700"><strong>Naturaleza:</strong> Organización No Gubernamental (ONG) / Sin Ánimo de Lucro</p>
-                    <p class="text-slate-700"><strong>Fecha de Constitución:</strong> <span class="font-bold">14 de Febrero de 2021</span></p>
-                </div>
-
-                <div class="flex justify-between items-end mt-12 font-sans">
-                    <div class="text-left">
-                        <div class="stamp mb-2">SELLO<br>OFICIAL<br>2021</div>
-                        <p class="text-xs text-slate-500 font-bold uppercase">Documento Verificado</p>
-                    </div>
-                    <div class="text-center">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Signature_of_John_Hancock.svg" class="h-14 mx-auto mb-2 opacity-80" alt="Signature">
-                        <div class="border-t border-slate-400 w-48 mx-auto"></div>
-                        <p class="text-xs uppercase mt-2 font-bold text-slate-600">Registrador General</p>
-                    </div>
-                </div>
-            </div>
+            <!-- Actual Certificate Image -->
+            <img src="farah.jpg" alt="Certificado de Inscripción FARAH" class="w-full h-auto rounded-lg shadow-2xl border-4 border-white/20">
         </div>
     </div>
 
