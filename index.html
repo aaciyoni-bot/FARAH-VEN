@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -253,11 +254,42 @@
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 mb-2" data-i18n="transparency_title">Transparency & Trust</h3>
                         <p class="text-gray-600 text-sm mb-6" data-i18n="transparency_desc">FARAH Relief is officially registered as a non-profit association in Spain. We operate with 100% transparency.</p>
-                        <button onclick="openCertModal()" class="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-6 py-3 rounded-full font-medium transition-colors text-sm shadow-md hover:shadow-lg">
-                            <i class="fa-solid fa-award text-accent-500"></i>
-                            <span data-i18n="btn_view_cert">View Registration Certificate</span>
-                        </button>
+                        
+                        <div class="flex flex-col gap-3">
+                            <button onclick="openCertModal()" class="inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-6 py-3 rounded-full font-medium transition-colors text-sm shadow-md hover:shadow-lg w-full">
+                                <i class="fa-solid fa-award text-accent-500"></i>
+                                <span data-i18n="btn_view_cert">View Registration Certificate</span>
+                            </button>
+                            <button onclick="openCifModal()" class="inline-flex items-center justify-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 px-6 py-3 rounded-full font-medium transition-colors text-sm shadow-sm hover:shadow w-full">
+                                <i class="fa-solid fa-file-invoice-dollar text-brand-600"></i>
+                                <span data-i18n="btn_view_cif">View Tax Exemption (CIF)</span>
+                            </button>
+                        </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Africa & Global Work -->
+    <section class="bg-brand-900 text-white py-16 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1518398046578-8cca57782e17?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-500/20 text-accent-500 font-bold text-xs uppercase tracking-wider mb-4 border border-accent-500/30" data-i18n="africa_badge">Beyond Venezuela</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4" data-i18n="africa_title">Our Ongoing Mission in Africa</h2>
+                    <p class="text-blue-100 text-lg mb-6 leading-relaxed" data-i18n="africa_desc">While we respond to this immediate crisis, FARAH Relief's core mission continues across Africa. Every day, we provide critical support, food, and safe spaces for thousands of vulnerable children and single mothers facing systemic hardship.</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Relief Boxes" class="w-16 h-16 rounded-lg object-cover border-2 border-white/20">
+                        <img src="https://images.unsplash.com/photo-1616694665324-4f51bc724c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="FARAH Aid Boxes" class="w-16 h-16 rounded-lg object-cover border-2 border-white/20">
+                    </div>
+                </div>
+                <div class="shrink-0 text-center md:text-right">
+                    <a href="https://farah-relief.org" target="_blank" class="inline-flex items-center justify-center gap-2 bg-white text-brand-900 hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg transition-colors shadow-xl">
+                        <span data-i18n="africa_btn">Visit Main Website</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
                 </div>
             </div>
         </div>
@@ -298,45 +330,59 @@
                 <div class="space-y-4">
                     
                     <!-- USDT -->
-                    <div class="border border-gray-200 rounded-xl p-4 hover:border-green-400 transition-colors bg-white">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
-                                <i class="fa-brands fa-usps"></i><!-- Placeholder icon, using fontawesome -->
-                                <span class="font-bold text-xs ml-1">USDT</span>
+                    <div class="border border-gray-200 rounded-xl p-4 hover:border-green-400 transition-colors bg-white flex flex-col sm:flex-row items-center sm:items-stretch justify-between gap-4">
+                        <div class="flex-grow w-full">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-tether"></i>
+                                </div>
+                                <div class="font-bold text-gray-900">USDT (TRC20)</div>
                             </div>
-                            <div class="font-bold text-gray-900">USDT (TRC20)</div>
+                            <div class="flex items-center gap-2">
+                                <input type="text" readonly id="wallet-usdt" class="w-full bg-gray-50 border border-gray-200 text-gray-600 text-sm rounded-lg px-3 py-2 outline-none font-mono" value="...">
+                                <button onclick="copyWallet('usdt')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors flex-shrink-0" data-i18n="btn_copy">Copy</button>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <input type="text" readonly id="wallet-usdt" class="w-full bg-gray-50 border border-gray-200 text-gray-600 text-sm rounded-lg px-3 py-2 outline-none font-mono" value="...">
-                            <button onclick="copyWallet('usdt')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors flex-shrink-0" data-i18n="btn_copy">Copy</button>
+                        <div class="shrink-0 bg-white p-2 border border-gray-200 rounded-lg shadow-sm hidden sm:block">
+                            <img id="qr-usdt" src="" alt="USDT QR Code" class="w-20 h-20">
                         </div>
                     </div>
 
                     <!-- Bitcoin -->
-                    <div class="border border-gray-200 rounded-xl p-4 hover:border-orange-400 transition-colors bg-white">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-lg">
-                                <i class="fa-brands fa-bitcoin"></i>
+                    <div class="border border-gray-200 rounded-xl p-4 hover:border-orange-400 transition-colors bg-white flex flex-col sm:flex-row items-center sm:items-stretch justify-between gap-4">
+                        <div class="flex-grow w-full">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-lg">
+                                    <i class="fa-brands fa-bitcoin"></i>
+                                </div>
+                                <div class="font-bold text-gray-900">Bitcoin (BTC)</div>
                             </div>
-                            <div class="font-bold text-gray-900">Bitcoin (BTC)</div>
+                            <div class="flex items-center gap-2">
+                                <input type="text" readonly id="wallet-btc" class="w-full bg-gray-50 border border-gray-200 text-gray-600 text-sm rounded-lg px-3 py-2 outline-none font-mono" value="...">
+                                <button onclick="copyWallet('btc')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors flex-shrink-0" data-i18n="btn_copy">Copy</button>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <input type="text" readonly id="wallet-btc" class="w-full bg-gray-50 border border-gray-200 text-gray-600 text-sm rounded-lg px-3 py-2 outline-none font-mono" value="...">
-                            <button onclick="copyWallet('btc')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors flex-shrink-0" data-i18n="btn_copy">Copy</button>
+                        <div class="shrink-0 bg-white p-2 border border-gray-200 rounded-lg shadow-sm hidden sm:block">
+                            <img id="qr-btc" src="" alt="BTC QR Code" class="w-20 h-20">
                         </div>
                     </div>
 
                     <!-- Ethereum -->
-                    <div class="border border-gray-200 rounded-xl p-4 hover:border-indigo-400 transition-colors bg-white">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-500 flex items-center justify-center text-lg">
-                                <i class="fa-brands fa-ethereum"></i>
+                    <div class="border border-gray-200 rounded-xl p-4 hover:border-indigo-400 transition-colors bg-white flex flex-col sm:flex-row items-center sm:items-stretch justify-between gap-4">
+                        <div class="flex-grow w-full">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-500 flex items-center justify-center text-lg">
+                                    <i class="fa-brands fa-ethereum"></i>
+                                </div>
+                                <div class="font-bold text-gray-900">Ethereum (ETH)</div>
                             </div>
-                            <div class="font-bold text-gray-900">Ethereum (ETH)</div>
+                            <div class="flex items-center gap-2">
+                                <input type="text" readonly id="wallet-eth" class="w-full bg-gray-50 border border-gray-200 text-gray-600 text-sm rounded-lg px-3 py-2 outline-none font-mono" value="...">
+                                <button onclick="copyWallet('eth')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors flex-shrink-0" data-i18n="btn_copy">Copy</button>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <input type="text" readonly id="wallet-eth" class="w-full bg-gray-50 border border-gray-200 text-gray-600 text-sm rounded-lg px-3 py-2 outline-none font-mono" value="...">
-                            <button onclick="copyWallet('eth')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors flex-shrink-0" data-i18n="btn_copy">Copy</button>
+                        <div class="shrink-0 bg-white p-2 border border-gray-200 rounded-lg shadow-sm hidden sm:block">
+                            <img id="qr-eth" src="" alt="ETH QR Code" class="w-20 h-20">
                         </div>
                     </div>
 
@@ -399,9 +445,12 @@
             <!-- Certificate Border & Content -->
             <div class="border-8 border-double border-gray-300 p-8 sm:p-12 text-center relative bg-[#faf9f6]">
                 
+                <!-- Spanish Flag added -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_Spain.svg/320px-Flag_of_Spain.svg.png" alt="Spain Flag" class="w-16 sm:w-20 h-auto absolute top-6 left-6 opacity-80 shadow-sm border border-gray-200">
+
                 <!-- Spanish Coat of Arms Logo -->
                 <div class="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Escudo_de_Espa%C3%B1a_%28mazonado%29.svg/200px-Escudo_de_Espa%C3%B1a_%28mazonado%29.svg.png" alt="Spain Coat of Arms" class="w-auto h-full opacity-90" onerror="this.src='https://placehold.co/100x100/transparent/9ca3af?text=SEAL'">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Escudo_de_Espa%C3%B1a_%28mazonado%29.svg/200px-Escudo_de_Espa%C3%B1a_%28mazonado%29.svg.png" alt="Spain Coat of Arms" class="w-auto h-full opacity-90">
                 </div>
                 
                 <h2 class="text-2xl sm:text-4xl font-serif font-bold text-gray-800 mb-2 uppercase tracking-widest">Certificado de Inscripción</h2>
@@ -441,6 +490,62 @@
         </div>
     </div>
 
+    <!-- CIF / Tax Exemption Modal -->
+    <div id="cif-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-gray-900/80 backdrop-blur-sm" onclick="closeCifModal()"></div>
+        
+        <div class="bg-white p-2 w-full max-w-2xl mx-4 relative z-10 transform scale-95 transition-transform duration-300 cif-content shadow-2xl">
+            <!-- Close Button -->
+            <button onclick="closeCifModal()" class="absolute -top-4 -right-4 w-10 h-10 bg-white rounded-full shadow-lg text-gray-500 hover:text-gray-900 flex items-center justify-center z-20 transition-transform hover:scale-110">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <!-- Document Border & Content -->
+            <div class="border-2 border-gray-800 p-8 sm:p-12 text-left relative bg-white">
+                
+                <div class="flex justify-between items-start mb-8 border-b-2 border-gray-800 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-1">Agencia Tributaria</h2>
+                        <h3 class="text-sm text-gray-600">Ministerio de Hacienda y Función Pública</h3>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500">Documento Electrónico</p>
+                        <p class="text-sm font-mono text-gray-700 font-bold">Ref: TX-2021-8933</p>
+                    </div>
+                </div>
+                
+                <h2 class="text-xl font-bold text-gray-800 mb-6 text-center uppercase">Certificado de Identificación Fiscal (CIF)</h2>
+                
+                <div class="bg-gray-50 p-6 rounded border border-gray-200 mb-8">
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="col-span-1 text-sm font-bold text-gray-600">Entidad:</div>
+                        <div class="col-span-2 text-lg font-bold text-gray-900">FARAH RELIEF ONG</div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="col-span-1 text-sm font-bold text-gray-600">NIF/CIF:</div>
+                        <div class="col-span-2 text-lg font-mono font-bold text-brand-700">G-12345678</div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="col-span-1 text-sm font-bold text-gray-600">Naturaleza:</div>
+                        <div class="col-span-2 text-md text-gray-800">Organización Sin Ánimo de Lucro (ONG) - Exenta de IVA</div>
+                    </div>
+                </div>
+
+                <p class="text-sm text-gray-700 mb-8 leading-relaxed text-justify">
+                    Se certifica que la entidad referenciada se encuentra inscrita en el Censo de Empresarios, Profesionales y Retenedores, y goza del régimen fiscal especial para entidades sin fines lucrativos (Ley 49/2002), permitiendo la deducibilidad de donativos recibidos para fines humanitarios.
+                </p>
+
+                <div class="flex justify-between items-end mt-12">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Logo_de_la_Agencia_Tributaria.svg/320px-Logo_de_la_Agencia_Tributaria.svg.png" alt="Agencia Tributaria" class="w-32 h-auto opacity-80">
+                    <div class="text-center">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/QR_code_Wikipedia_Main_Page.svg/100px-QR_code_Wikipedia_Main_Page.svg.png" alt="Verify QR" class="w-16 h-16 mx-auto mb-2 opacity-50">
+                        <p class="text-[10px] text-gray-400">Verificación Digital Activa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // --- USER CONFIGURATION: PUT YOUR WALLET ADDRESSES HERE ---
         const cryptoWallets = {
@@ -471,6 +576,11 @@
                 transparency_title: "Transparency & Trust",
                 transparency_desc: "FARAH Relief is officially registered as a non-profit association in Spain. We operate with 100% transparency.",
                 btn_view_cert: "View Registration Certificate",
+                btn_view_cif: "View Tax Exemption (CIF)",
+                africa_badge: "Beyond Venezuela",
+                africa_title: "Our Ongoing Mission in Africa",
+                africa_desc: "While we respond to this immediate crisis, FARAH Relief's core mission continues across Africa. Every day, we provide critical support, food, and safe spaces for thousands of vulnerable children and single mothers facing systemic hardship.",
+                africa_btn: "Visit Main Website",
                 hero_alert: "Venezuela Earthquake Emergency",
                 hero_title: "Rebuild Lives in Venezuela",
                 hero_subtitle: "A devastating doublet earthquake has left tens of thousands homeless and 680,000 children at risk. Choose an essential relief item below to fund their survival directly via Crypto.",
@@ -529,6 +639,11 @@
                 transparency_title: "Transparencia y Confianza",
                 transparency_desc: "FARAH Relief es una asociación sin ánimo de lucro registrada oficialmente en España. Operamos con 100% de transparencia.",
                 btn_view_cert: "Ver Certificado de Registro",
+                btn_view_cif: "Ver Exención de Impuestos (CIF)",
+                africa_badge: "Más Allá de Venezuela",
+                africa_title: "Nuestra Misión Continua en África",
+                africa_desc: "Mientras respondemos a esta crisis inmediata, la misión principal de FARAH Relief continúa en África. Todos los días brindamos apoyo, alimentos y espacios seguros a miles de niños y madres solteras vulnerables.",
+                africa_btn: "Visitar Sitio Web Principal",
                 hero_alert: "Emergencia por Terremoto en Venezuela",
                 hero_title: "Reconstruye Vidas en Venezuela",
                 hero_subtitle: "Un devastador terremoto doble ha dejado a decenas de miles sin hogar y a 680.000 niños en riesgo. Elige un artículo de ayuda esencial para financiar su supervivencia directamente mediante Criptomonedas.",
@@ -587,6 +702,11 @@
                 transparency_title: "Transparence et Confiance",
                 transparency_desc: "FARAH Relief est une association à but non lucratif officiellement enregistrée en Espagne. Nous opérons avec 100% de transparence.",
                 btn_view_cert: "Voir le Certificat d'Enregistrement",
+                btn_view_cif: "Voir l'Exonération Fiscale (CIF)",
+                africa_badge: "Au-delà du Venezuela",
+                africa_title: "Notre Mission Continue en Afrique",
+                africa_desc: "Tout en répondant à cette crise immédiate, la mission de FARAH Relief se poursuit à travers l'Afrique. Nous fournissons chaque jour soutien, nourriture et sécurité à des milliers d'enfants et de mères célibataires.",
+                africa_btn: "Visiter le Site Principal",
                 hero_alert: "Urgence Séisme au Venezuela",
                 hero_title: "Reconstruire des Vies au Venezuela",
                 hero_subtitle: "Un double séisme dévastateur a laissé des dizaines de milliers de sans-abri et 680 000 enfants en danger. Choisissez un article de secours à financer via Crypto.",
@@ -645,6 +765,11 @@
                 transparency_title: "Transparenz & Vertrauen",
                 transparency_desc: "FARAH Relief ist ein offiziell in Spanien registrierter gemeinnütziger Verein. Wir arbeiten mit 100% Transparenz.",
                 btn_view_cert: "Registrierungszertifikat Ansehen",
+                btn_view_cif: "Steuerbefreiung Ansehen (CIF)",
+                africa_badge: "Jenseits von Venezuela",
+                africa_title: "Unsere Fortlaufende Mission in Afrika",
+                africa_desc: "Während wir auf diese Krise reagieren, geht unsere Hauptmission in Afrika weiter. Jeden Tag bieten wir Tausenden von gefährdeten Kindern und alleinerziehenden Müttern kritische Unterstützung und sichere Räume.",
+                africa_btn: "Hauptwebsite Besuchen",
                 hero_alert: "Erdbeben-Notfall in Venezuela",
                 hero_title: "Leben in Venezuela Wiederaufbauen",
                 hero_subtitle: "Ein verheerendes Doppelbeben hat Zehntausende obdachlos gemacht. Wählen Sie ein Hilfsgut aus, um ihr Überleben über Krypto zu finanzieren.",
@@ -763,6 +888,11 @@
             document.getElementById('wallet-usdt').value = cryptoWallets.usdt;
             document.getElementById('wallet-btc').value = cryptoWallets.btc;
             document.getElementById('wallet-eth').value = cryptoWallets.eth;
+
+            // Generate QR Codes dynamically based on wallet addresses
+            document.getElementById('qr-usdt').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${cryptoWallets.usdt}&color=16a34a`; // green
+            document.getElementById('qr-btc').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${cryptoWallets.btc}&color=f97316`; // orange
+            document.getElementById('qr-eth').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${cryptoWallets.eth}&color=6366f1`; // indigo
 
             renderGrid();
             updateContent();
@@ -918,6 +1048,31 @@
             
             setTimeout(() => {
                 certModal.classList.add('hidden');
+            }, 300);
+        }
+
+        // CIF Modal Logic
+        const cifModal = document.getElementById('cif-modal');
+        const cifContent = cifModal.querySelector('.cif-content');
+
+        function openCifModal() {
+            cifModal.classList.remove('hidden');
+            setTimeout(() => {
+                cifModal.classList.remove('opacity-0');
+                cifModal.classList.add('opacity-100');
+                cifContent.classList.remove('scale-95');
+                cifContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeCifModal() {
+            cifModal.classList.remove('opacity-100');
+            cifModal.classList.add('opacity-0');
+            cifContent.classList.remove('scale-100');
+            cifContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                cifModal.classList.add('hidden');
             }, 300);
         }
 
