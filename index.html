@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
     
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -26,7 +26,9 @@
                         serif: ['Playfair Display', 'serif'],
                     },
                     colors: {
-                        primary: '#1d4ed8', // blue-700
+                        // Light Blue / Sky Blue theme - Calming, professional NGO style
+                        primary: '#0ea5e9', // sky-500
+                        primaryHover: '#0284c7', // sky-600
                         secondary: '#f59e0b', // amber-500
                     }
                 }
@@ -35,6 +37,7 @@
     </script>
     <style>
         /* Custom Styles for Modals and Animations */
+        body { -webkit-font-smoothing: antialiased; }
         .modal { transition: opacity 0.3s ease-out; }
         .modal-content { transition: transform 0.3s ease-out; transform: scale(0.95); }
         .modal.active { opacity: 1; pointer-events: auto; }
@@ -70,27 +73,27 @@
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
 
     <!-- Navigation -->
     <nav class="bg-white shadow-sm sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
                 <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
-                    <div class="w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center text-xl font-bold">
+                    <div class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center text-xl font-bold shadow-md shadow-sky-500/30">
                         <i class="fa-solid fa-dove"></i>
                     </div>
                     <span class="font-bold text-2xl tracking-tight text-gray-900">FARAH <span class="text-primary">Relief</span></span>
                 </div>
                 <div class="flex items-center">
                     <div class="relative">
-                        <select id="language-select" class="bg-gray-100 border border-gray-200 text-gray-700 py-2 px-4 rounded-lg outline-none focus:ring-2 focus:ring-primary transition-all appearance-none pr-10 font-medium cursor-pointer">
+                        <select id="language-select" class="bg-sky-50 border border-sky-100 text-sky-900 py-2 px-4 rounded-xl outline-none focus:ring-2 focus:ring-primary transition-all appearance-none pr-10 font-semibold cursor-pointer shadow-sm hover:bg-sky-100">
                             <option value="en">🇺🇸 English</option>
-                            <option value="es">🇪🇸 Español</option>
+                            <option value="es" selected>🇪🇸 Español</option>
                             <option value="fr">🇫🇷 Français</option>
                             <option value="de">🇩🇪 Deutsch</option>
                         </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-sky-600">
                             <i class="fa-solid fa-chevron-down text-xs"></i>
                         </div>
                     </div>
@@ -100,155 +103,160 @@
     </nav>
 
     <!-- Hero Section -->
-    <div class="relative bg-gray-900 text-white">
+    <div class="relative bg-slate-900 text-white">
         <div class="absolute inset-0 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1527631526487-b643a6d7168b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Ruins" class="w-full h-full object-cover opacity-30">
-            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
+            <!-- Adjusted image to show rubble/disaster but maintain aesthetic -->
+            <img src="https://images.unsplash.com/photo-1606114259742-881e5927eb84?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Ruins" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/70 to-transparent"></div>
         </div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 flex flex-col items-center text-center">
-            <span id="hero-badge" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-red-500/20 text-red-400 mb-6 border border-red-500/30">
+            <span id="hero-badge" class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold bg-red-500/20 text-red-400 mb-6 border border-red-500/30 backdrop-blur-sm shadow-lg">
                 <span class="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span>
-                Emergency Response
+                Respuesta de Emergencia
             </span>
-            <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 max-w-4xl drop-shadow-md">
-                Venezuela Earthquake Crisis: Immediate Aid Needed
+            <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 max-w-4xl drop-shadow-lg leading-tight">
+                Crisis por Terremoto en Venezuela: Ayuda Inmediata Necesaria
             </h1>
-            <p id="hero-subtitle" class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl font-light">
-                Over 17,000 families are homeless. Children are sleeping in the streets. Your donation directly funds survival essentials.
+            <p id="hero-subtitle" class="text-xl md:text-2xl text-slate-300 mb-10 max-w-2xl font-light">
+                Más de 17.000 familias no tienen hogar. Los niños duermen en las calles. Su donación financia directamente lo esencial para la supervivencia.
             </p>
-            <a href="#donate-section" id="hero-btn" class="bg-primary hover:bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 shadow-lg shadow-blue-500/30 flex items-center gap-2">
-                Donate Now <i class="fa-solid fa-arrow-down"></i>
+            <a href="#donate-section" id="hero-btn" class="bg-primary hover:bg-primaryHover text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 shadow-xl shadow-sky-500/40 flex items-center gap-2">
+                Donar Ahora <i class="fa-solid fa-arrow-down"></i>
             </a>
         </div>
     </div>
 
     <!-- Donation Section (Packages) -->
-    <div id="donate-section" class="py-20 bg-gray-50">
+    <div id="donate-section" class="py-24 bg-sky-50/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 id="donate-title" class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Choose Your Impact</h2>
-                <p id="donate-subtitle" class="text-lg text-gray-600 max-w-2xl mx-auto">
-                    Select a symbolic package below. The funds go directly towards purchasing these life-saving items and delivering them to the affected zones.
+                <h2 id="donate-title" class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Elige tu Impacto</h2>
+                <p id="donate-subtitle" class="text-lg text-slate-600 max-w-2xl mx-auto font-medium">
+                    Seleccione un paquete simbólico. Los fondos van directamente a la compra de estos artículos para salvar vidas en las zonas afectadas.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Package 1 -->
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
-                    <div class="h-48 bg-gray-200 relative overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1593113589914-075568e0edce?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Food" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                <!-- Package 1: Food -->
+                <div class="bg-white rounded-3xl shadow-lg shadow-sky-100/50 border border-sky-50 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="h-52 bg-slate-200 relative overflow-hidden group">
+                        <!-- Better Food Pack Image -->
+                        <img src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Food Delivery" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <h3 id="pkg-food-title" class="text-xl font-bold text-gray-900 mb-2">Family Food Box</h3>
-                        <p id="pkg-food-desc" class="text-gray-600 mb-4 flex-grow text-sm">Provides ready-to-eat meals, clean water, and nutrition for a family of 4 for an entire week.</p>
-                        <div class="text-2xl font-black text-primary mb-6">$50</div>
-                        <button onclick="openDonationModal('Family Food Box', '50')" id="pkg-food-btn" class="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl font-bold transition-colors">
-                            Provide Food
+                        <h3 id="pkg-food-title" class="text-xl font-bold text-slate-900 mb-2">Caja de Alimentos Familiar</h3>
+                        <p id="pkg-food-desc" class="text-slate-600 mb-4 flex-grow text-sm leading-relaxed">Proporciona comidas listas, agua limpia y nutrición para una familia de 4 durante toda una semana.</p>
+                        <div class="text-3xl font-black text-primary mb-6">$50</div>
+                        <button onclick="openDonationModal('Family Food Box', '50')" id="pkg-food-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3.5 rounded-xl font-bold transition-colors">
+                            Proveer Alimentos
                         </button>
                     </div>
                 </div>
 
-                <!-- Package 2 -->
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col relative">
-                    <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full z-10" id="badge-urgent">Most Urgent</div>
-                    <div class="h-48 bg-gray-200 relative overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tent" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <!-- Package 2: Shelter -->
+                <div class="bg-white rounded-3xl shadow-lg shadow-sky-100/50 border border-sky-50 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col relative">
+                    <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md border border-red-400" id="badge-urgent">Más Urgente</div>
+                    <div class="h-52 bg-slate-200 relative overflow-hidden group">
+                        <!-- Better Tent Image -->
+                        <img src="https://images.unsplash.com/photo-1588684534720-33bfa8617d59?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Relief Tent" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <h3 id="pkg-tent-title" class="text-xl font-bold text-gray-900 mb-2">Emergency Shelter</h3>
-                        <p id="pkg-tent-desc" class="text-gray-600 mb-4 flex-grow text-sm">A heavy-duty, weather-resistant tent with sleeping gear to protect a family currently on the streets.</p>
-                        <div class="text-2xl font-black text-primary mb-6">$150</div>
-                        <button onclick="openDonationModal('Emergency Shelter', '150')" id="pkg-tent-btn" class="w-full bg-primary hover:bg-blue-600 text-white py-3 rounded-xl font-bold transition-colors shadow-md shadow-blue-500/20">
-                            Provide Shelter
+                        <h3 id="pkg-tent-title" class="text-xl font-bold text-slate-900 mb-2">Refugio de Emergencia</h3>
+                        <p id="pkg-tent-desc" class="text-slate-600 mb-4 flex-grow text-sm leading-relaxed">Una tienda de campaña resistente a la intemperie con equipo para dormir para proteger a una familia en la calle.</p>
+                        <div class="text-3xl font-black text-primary mb-6">$150</div>
+                        <button onclick="openDonationModal('Emergency Shelter', '150')" id="pkg-tent-btn" class="w-full bg-primary hover:bg-primaryHover text-white py-3.5 rounded-xl font-bold transition-colors shadow-lg shadow-sky-500/30">
+                            Proveer Refugio
                         </button>
                     </div>
                 </div>
 
-                <!-- Package 3 -->
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
-                    <div class="h-48 bg-gray-200 relative overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Medical" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <!-- Package 3: Medical -->
+                <div class="bg-white rounded-3xl shadow-lg shadow-sky-100/50 border border-sky-50 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="h-52 bg-slate-200 relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Medical Kit" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <h3 id="pkg-med-title" class="text-xl font-bold text-gray-900 mb-2">Medical & WASH Kit</h3>
-                        <p id="pkg-med-desc" class="text-gray-600 mb-4 flex-grow text-sm">Antibiotics, hygiene products, water purification tablets, and first-aid supplies to prevent disease.</p>
-                        <div class="text-2xl font-black text-primary mb-6">$30</div>
-                        <button onclick="openDonationModal('Medical Kit', '30')" id="pkg-med-btn" class="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl font-bold transition-colors">
-                            Provide Medical Care
+                        <h3 id="pkg-med-title" class="text-xl font-bold text-slate-900 mb-2">Kit Médico y de Higiene</h3>
+                        <p id="pkg-med-desc" class="text-slate-600 mb-4 flex-grow text-sm leading-relaxed">Antibióticos, productos de higiene, pastillas purificadoras de agua y suministros de primeros auxilios.</p>
+                        <div class="text-3xl font-black text-primary mb-6">$30</div>
+                        <button onclick="openDonationModal('Medical Kit', '30')" id="pkg-med-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3.5 rounded-xl font-bold transition-colors">
+                            Proveer Atención Médica
                         </button>
                     </div>
                 </div>
 
-                <!-- Package 4 -->
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
-                    <div class="h-48 bg-gray-200 relative overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1603794013144-49cbb9cb51fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Children" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <!-- Package 4: Children -->
+                <div class="bg-white rounded-3xl shadow-lg shadow-sky-100/50 border border-sky-50 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="h-52 bg-slate-200 relative overflow-hidden group">
+                        <!-- Emotional child image -->
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Children Support" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <h3 id="pkg-child-title" class="text-xl font-bold text-gray-900 mb-2">Child Protection</h3>
-                        <p id="pkg-child-desc" class="text-gray-600 mb-4 flex-grow text-sm">Supports safe spaces for orphans, trauma counseling, and family reunification efforts for separated kids.</p>
-                        <div class="text-2xl font-black text-primary mb-6">$75</div>
-                        <button onclick="openDonationModal('Child Protection', '75')" id="pkg-child-btn" class="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl font-bold transition-colors">
-                            Protect Children
+                        <h3 id="pkg-child-title" class="text-xl font-bold text-slate-900 mb-2">Protección Infantil</h3>
+                        <p id="pkg-child-desc" class="text-slate-600 mb-4 flex-grow text-sm leading-relaxed">Apoya espacios seguros para huérfanos, apoyo psicológico y esfuerzos de reunificación familiar.</p>
+                        <div class="text-3xl font-black text-primary mb-6">$75</div>
+                        <button onclick="openDonationModal('Child Protection', '75')" id="pkg-child-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3.5 rounded-xl font-bold transition-colors">
+                            Proteger Niños
                         </button>
                     </div>
                 </div>
             </div>
 
             <!-- Custom Amount -->
-            <div class="mt-12 text-center">
-                <button onclick="openDonationModal('General Relief Fund', 'Any Amount')" class="text-primary font-bold hover:underline flex items-center justify-center gap-2 mx-auto">
-                    <i class="fa-solid fa-heart"></i> <span id="custom-amount-text">I want to enter a custom amount</span>
+            <div class="mt-14 text-center">
+                <button onclick="openDonationModal('General Relief Fund', 'Any Amount')" class="text-slate-600 font-bold hover:text-primary transition-colors flex items-center justify-center gap-2 mx-auto bg-white px-6 py-3 rounded-full shadow-sm border border-slate-200 hover:border-sky-300">
+                    <i class="fa-solid fa-heart text-primary"></i> <span id="custom-amount-text">Quiero ingresar un monto personalizado</span>
                 </button>
             </div>
         </div>
     </div>
 
     <!-- Transparency & Impact Section -->
-    <div class="py-20 bg-white">
+    <div class="py-24 bg-white border-t border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 
-                <!-- Images Grid -->
+                <!-- Images Grid (Updated with great field photos) -->
                 <div class="grid grid-cols-2 gap-4">
                     <div class="space-y-4">
-                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Volunteers" class="w-full h-64 object-cover rounded-2xl shadow-lg">
-                        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Supplies" class="w-full h-48 object-cover rounded-2xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1593113589914-075568e0edce?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Aid Distribution" class="w-full h-64 object-cover rounded-3xl shadow-md border border-slate-100">
+                        <!-- Charity Box Image -->
+                        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Aid Boxes" class="w-full h-48 object-cover rounded-3xl shadow-md border border-slate-100">
                     </div>
                     <div class="space-y-4 pt-12">
-                        <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Children" class="w-full h-48 object-cover rounded-2xl shadow-lg">
-                        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Team" class="w-full h-64 object-cover rounded-2xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Children Saved" class="w-full h-48 object-cover rounded-3xl shadow-md border border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Community Field Work" class="w-full h-64 object-cover rounded-3xl shadow-md border border-slate-100">
                     </div>
                 </div>
 
                 <!-- Text & Documents -->
                 <div>
-                    <h2 id="transparency-title" class="text-3xl font-bold text-gray-900 mb-6">Our Mission & Transparency</h2>
-                    <p id="transparency-desc1" class="text-gray-600 mb-4 leading-relaxed">
-                        FARAH Relief was established with a singular mission: to bring hope and tangible assistance to communities devastated by crises. During this catastrophic earthquake in Venezuela, our teams are working tirelessly to provide shelter, food, and protection.
+                    <h2 id="transparency-title" class="text-3xl font-extrabold text-slate-900 mb-6 leading-tight">Nuestra Misión y Transparencia</h2>
+                    <p id="transparency-desc1" class="text-slate-600 mb-4 leading-relaxed text-lg">
+                        FARAH Relief se estableció con una misión singular: llevar esperanza y asistencia a las comunidades devastadas por crisis. Durante este catastrófico terremoto en Venezuela, trabajamos sin descanso para distribuir cajas de suministros, refugio y protección.
                     </p>
-                    <p id="transparency-desc2" class="text-gray-600 mb-8 leading-relaxed">
-                        We believe trust is the foundation of charity. We operate with full transparency. 100% of your crypto and PayPal donations bypass massive bank fees and go straight to our field operations.
+                    <p id="transparency-desc2" class="text-slate-600 mb-10 leading-relaxed text-lg">
+                        Creemos que la confianza es la base de la caridad. Operamos con total transparencia. Sus donaciones en criptomonedas y PayPal evitan tarifas bancarias masivas y van directamente a financiar nuestras operaciones sobre el terreno.
                     </p>
                     
-                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm relative overflow-hidden">
-                        <div class="absolute -right-4 -top-4 opacity-10">
-                            <i class="fa-solid fa-file-contract text-9xl"></i>
+                    <div class="bg-sky-50/50 border border-sky-100 rounded-3xl p-8 shadow-sm relative overflow-hidden group">
+                        <div class="absolute -right-6 -top-6 opacity-5 group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid fa-file-contract text-9xl text-sky-900"></i>
                         </div>
-                        <div class="flex items-center gap-3 mb-2">
-                            <span class="text-2xl">🇪🇸</span>
-                            <h3 id="doc-section-title" class="font-bold text-gray-900 text-lg">Officially Registered in Spain</h3>
+                        <div class="flex items-center gap-4 mb-3 relative z-10">
+                            <!-- Spain Flag inline SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" class="w-10 h-auto shadow-sm rounded-md border border-slate-200"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>
+                            <h3 id="doc-section-title" class="font-extrabold text-slate-900 text-xl">Registrada Oficialmente en España</h3>
                         </div>
-                        <p id="doc-section-desc" class="text-gray-600 text-sm mb-5">
-                            Established on February 14, 2021. Recognized by the Government of Spain as a non-profit humanitarian organization.
+                        <p id="doc-section-desc" class="text-slate-600 text-sm mb-6 relative z-10 font-medium">
+                            Establecida el 14 de febrero de 2021. Reconocida por el Gobierno de España como organización humanitaria sin fines de lucro.
                         </p>
                         <div class="flex flex-col sm:flex-row gap-3 relative z-10">
-                            <button onclick="openModal('modal-cert')" class="flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white py-2 px-4 rounded-lg text-sm font-semibold transition-colors">
-                                <i class="fa-solid fa-certificate"></i> <span id="btn-view-cert">View Certificate</span>
+                            <button onclick="openModal('modal-cert')" class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white py-3 px-5 rounded-xl text-sm font-bold transition-all shadow-md hover:shadow-lg">
+                                <i class="fa-solid fa-certificate text-yellow-400"></i> <span id="btn-view-cert">Ver Certificado de Registro</span>
                             </button>
-                            <button onclick="openModal('modal-cif')" class="flex items-center justify-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 py-2 px-4 rounded-lg text-sm font-semibold transition-colors">
-                                <i class="fa-solid fa-file-invoice-dollar"></i> <span id="btn-view-cif">Tax / CIF Form</span>
+                            <button onclick="openModal('modal-cif')" class="flex items-center justify-center gap-2 bg-white border border-slate-200 hover:border-sky-300 hover:bg-sky-50 text-slate-700 py-3 px-5 rounded-xl text-sm font-bold transition-all shadow-sm">
+                                <i class="fa-solid fa-file-invoice-dollar text-green-600"></i> <span id="btn-view-cif">Ver Documento Fiscal</span>
                             </button>
                         </div>
                     </div>
@@ -259,21 +267,21 @@
     </div>
 
     <!-- Africa Mission Section -->
-    <div class="bg-primary/5 py-16 border-y border-primary/10">
+    <div class="bg-sky-900 py-20 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-10">
                 <div class="md:w-2/3">
-                    <div class="flex items-center gap-3 mb-4 text-primary">
-                        <i class="fa-solid fa-earth-africa text-3xl"></i>
-                        <h2 id="africa-title" class="text-2xl md:text-3xl font-bold text-gray-900">Our Broader Impact: Africa</h2>
+                    <div class="flex items-center gap-3 mb-4 text-sky-400">
+                        <i class="fa-solid fa-earth-africa text-4xl"></i>
+                        <h2 id="africa-title" class="text-3xl font-extrabold text-white">Nuestro Impacto Global: África</h2>
                     </div>
-                    <p id="africa-desc" class="text-gray-700 leading-relaxed text-lg mb-4">
-                        Beyond emergency disaster relief, FARAH's ongoing core mission focuses on empowering the most vulnerable in Africa. We run extensive programs providing education, nutrition, and psychological support to children in need, and vocational training for single mothers striving to build a secure future for their families.
+                    <p id="africa-desc" class="text-sky-100 leading-relaxed text-lg font-light">
+                        Más allá del socorro en desastres de emergencia, la misión central continua de FARAH se enfoca en empoderar a los más vulnerables en África. Ejecutamos amplios programas que brindan educación, nutrición y apoyo a niños necesitados, y capacitación vocacional para madres solteras que se esfuerzan por construir un futuro seguro.
                     </p>
                 </div>
                 <div class="md:w-1/3 flex justify-center md:justify-end">
-                    <a href="https://your-main-farah-website.com" target="_blank" class="inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 rounded-xl font-bold transition-all shadow-sm">
-                        <span id="africa-btn">Visit Main Website</span> <i class="fa-solid fa-external-link-alt"></i>
+                    <a href="#" target="_blank" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primaryHover text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-sky-500/20 group">
+                        <span id="africa-btn">Visitar Sitio Principal de FARAH</span> <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
                     </a>
                 </div>
             </div>
@@ -281,152 +289,146 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-400 py-12 mt-auto">
+    <footer class="bg-slate-950 text-slate-400 py-12 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div class="flex justify-center items-center gap-3 mb-6">
-                <div class="w-8 h-8 bg-gray-800 text-white rounded-lg flex items-center justify-center">
+                <div class="w-10 h-10 bg-slate-800 text-primary rounded-xl flex items-center justify-center text-lg shadow-inner">
                     <i class="fa-solid fa-dove"></i>
                 </div>
-                <span class="font-bold text-xl text-white tracking-tight">FARAH Relief</span>
+                <span class="font-bold text-2xl text-white tracking-tight">FARAH Relief</span>
             </div>
-            <p id="footer-text" class="text-sm">
-                &copy; 2026 FARAH Relief Organization. All rights reserved. Registered non-profit (Spain).<br>
-                Supporting Venezuela Earthquake Relief & Global Humanitarian Causes.
+            <p id="footer-text" class="text-sm leading-relaxed">
+                &copy; 2026 Organización FARAH Relief. Todos los derechos reservados. ONG registrada (España).<br>
+                Apoyando a las víctimas del terremoto en Venezuela y causas humanitarias globales.
             </p>
         </div>
     </footer>
 
     <!-- DONATION MODAL -->
-    <div id="modal-donate" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none modal backdrop-blur-sm px-4">
-        <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+    <div id="modal-donate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 opacity-0 pointer-events-none modal backdrop-blur-sm px-4">
+        <div class="modal-content bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
             
-            <div class="flex justify-between items-center p-6 border-b border-gray-100 sticky top-0 bg-white z-10">
+            <div class="flex justify-between items-center p-6 border-b border-slate-100 sticky top-0 bg-white/95 backdrop-blur z-10 rounded-t-3xl">
                 <div>
-                    <h3 id="modal-title" class="text-xl font-bold text-gray-900">Complete Donation</h3>
-                    <p class="text-sm text-gray-500 mt-1"><span id="modal-item-name" class="font-semibold text-primary"></span> &bull; <span id="modal-item-price" class="font-bold"></span></p>
+                    <h3 id="modal-title" class="text-xl font-extrabold text-slate-900">Completar Donación</h3>
+                    <p class="text-sm text-slate-500 mt-1"><span id="modal-item-name" class="font-bold text-primary"></span> &bull; <span id="modal-item-price" class="font-black text-slate-800"></span></p>
                 </div>
-                <button onclick="closeModal('modal-donate')" class="text-gray-400 hover:text-gray-600 bg-gray-100 hover:bg-gray-200 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                <button onclick="closeModal('modal-donate')" class="text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <div class="p-6">
-                <!-- PayPal Option (Primary) -->
+                <!-- PayPal Option -->
                 <div class="mb-8">
-                    <p id="modal-instruction-fiat" class="text-sm font-medium text-gray-700 mb-3 uppercase tracking-wider">Option 1: Credit Card / PayPal</p>
+                    <p id="modal-instruction-fiat" class="text-xs font-black text-slate-500 mb-3 uppercase tracking-widest">Opción 1: Tarjeta de Crédito / PayPal</p>
                     <a id="btn-paypal" href="#" target="_blank" class="w-full bg-[#0070ba] hover:bg-[#003087] text-white py-4 px-4 rounded-xl flex justify-center items-center gap-3 transition-colors shadow-lg shadow-blue-500/20">
                         <i class="fa-brands fa-paypal text-2xl"></i>
-                        <span id="txt-paypal-btn" class="font-bold text-lg">Donate with PayPal</span>
+                        <span id="txt-paypal-btn" class="font-bold text-lg">Donar con PayPal</span>
                     </a>
                 </div>
 
                 <div class="relative flex py-5 items-center">
-                    <div class="flex-grow border-t border-gray-200"></div>
-                    <span id="modal-or" class="flex-shrink-0 mx-4 text-gray-400 text-sm font-medium">OR</span>
-                    <div class="flex-grow border-t border-gray-200"></div>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span id="modal-or" class="flex-shrink-0 mx-4 text-slate-400 text-sm font-bold uppercase tracking-widest">O</span>
+                    <div class="flex-grow border-t border-slate-200"></div>
                 </div>
 
-                <p id="modal-instruction" class="text-sm font-medium text-gray-700 mb-4 uppercase tracking-wider">Option 2: Cryptocurrency</p>
+                <!-- Crypto Option -->
+                <p id="modal-instruction" class="text-xs font-black text-slate-500 mb-4 uppercase tracking-widest">Opción 2: Criptomoneda</p>
                 
-                <!-- Crypto Tabs -->
-                <div class="flex space-x-2 border-b border-gray-200 mb-4">
-                    <button onclick="switchTab('usdt')" id="tab-usdt" class="py-2 px-4 border-b-2 border-primary text-primary font-bold text-sm flex-1 transition-colors">USDT (ERC20)</button>
-                    <button onclick="switchTab('btc')" id="tab-btc" class="py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-bold text-sm flex-1 transition-colors">Bitcoin</button>
-                    <button onclick="switchTab('eth')" id="tab-eth" class="py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-bold text-sm flex-1 transition-colors">Ethereum</button>
+                <div class="flex space-x-2 border-b border-slate-200 mb-6">
+                    <button onclick="switchTab('usdt')" id="tab-usdt" class="py-3 px-2 sm:px-4 border-b-2 border-primary text-primary font-bold text-xs sm:text-sm flex-1 transition-colors">USDT (ERC20)</button>
+                    <button onclick="switchTab('btc')" id="tab-btc" class="py-3 px-2 sm:px-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-bold text-xs sm:text-sm flex-1 transition-colors">Bitcoin</button>
+                    <button onclick="switchTab('eth')" id="tab-eth" class="py-3 px-2 sm:px-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-bold text-xs sm:text-sm flex-1 transition-colors">Ethereum</button>
                 </div>
 
-                <!-- QR Code Display Area -->
-                <div class="flex flex-col items-center justify-center mb-6 bg-gray-50 py-6 rounded-xl border border-gray-100">
-                    <div id="qrcode-container" class="bg-white p-3 rounded-lg shadow-sm border border-gray-200 mb-3">
+                <div class="flex flex-col items-center justify-center mb-6 bg-slate-50 py-6 rounded-2xl border border-slate-100">
+                    <div id="qrcode-container" class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 mb-3">
                         <!-- QR JS will inject here -->
                     </div>
-                    <p id="qr-instruction" class="text-xs text-gray-500">Scan with your wallet app</p>
+                    <p id="qr-instruction" class="text-sm text-slate-500 font-medium"><i class="fa-solid fa-mobile-screen mr-1"></i> Escanee con la app de su billetera</p>
                 </div>
 
-                <!-- Wallet Address Fields -->
                 <div class="space-y-4">
                     <!-- USDT -->
                     <div id="panel-usdt" class="wallet-panel">
-                        <label class="block text-sm font-bold text-gray-700 mb-1">USDT Address (ERC20 Network)</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">USDT Address (Red ERC20)</label>
                         <div class="flex gap-2">
-                            <input type="text" readonly id="wallet-usdt" class="w-full bg-gray-100 border border-gray-200 text-gray-600 text-sm rounded-lg px-3 py-2 outline-none font-mono selection:bg-primary/20" value="...">
-                            <button onclick="copyWallet('usdt')" class="bg-gray-900 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-sm flex-shrink-0">
-                                <i class="fa-regular fa-copy"></i>
+                            <input type="text" readonly id="wallet-usdt" class="w-full bg-white border border-slate-300 text-slate-600 text-sm rounded-xl px-4 py-3 outline-none font-mono focus:border-primary transition-colors selection:bg-primary/20 shadow-inner" value="...">
+                            <button onclick="copyWallet('usdt')" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-xl text-sm font-bold transition-colors shadow-sm flex-shrink-0 group">
+                                <i class="fa-regular fa-copy group-hover:scale-110 transition-transform"></i>
                             </button>
                         </div>
                     </div>
 
                     <!-- BTC -->
                     <div id="panel-btc" class="wallet-panel hidden">
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Bitcoin Address (BTC Network)</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Bitcoin Address (Red BTC)</label>
                         <div class="flex gap-2">
-                            <input type="text" readonly id="wallet-btc" class="w-full bg-gray-100 border border-gray-200 text-gray-600 text-sm rounded-lg px-3 py-2 outline-none font-mono selection:bg-primary/20" value="...">
-                            <button onclick="copyWallet('btc')" class="bg-gray-900 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-sm flex-shrink-0">
-                                <i class="fa-regular fa-copy"></i>
+                            <input type="text" readonly id="wallet-btc" class="w-full bg-white border border-slate-300 text-slate-600 text-sm rounded-xl px-4 py-3 outline-none font-mono focus:border-primary transition-colors selection:bg-primary/20 shadow-inner" value="...">
+                            <button onclick="copyWallet('btc')" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-xl text-sm font-bold transition-colors shadow-sm flex-shrink-0 group">
+                                <i class="fa-regular fa-copy group-hover:scale-110 transition-transform"></i>
                             </button>
                         </div>
                     </div>
 
                     <!-- ETH -->
                     <div id="panel-eth" class="wallet-panel hidden">
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Ethereum Address (ERC20 Network)</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Ethereum Address (Red ERC20)</label>
                         <div class="flex gap-2">
-                            <input type="text" readonly id="wallet-eth" class="w-full bg-gray-100 border border-gray-200 text-gray-600 text-sm rounded-lg px-3 py-2 outline-none font-mono selection:bg-primary/20" value="...">
-                            <button onclick="copyWallet('eth')" class="bg-gray-900 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-sm flex-shrink-0">
-                                <i class="fa-regular fa-copy"></i>
+                            <input type="text" readonly id="wallet-eth" class="w-full bg-white border border-slate-300 text-slate-600 text-sm rounded-xl px-4 py-3 outline-none font-mono focus:border-primary transition-colors selection:bg-primary/20 shadow-inner" value="...">
+                            <button onclick="copyWallet('eth')" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-xl text-sm font-bold transition-colors shadow-sm flex-shrink-0 group">
+                                <i class="fa-regular fa-copy group-hover:scale-110 transition-transform"></i>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-6 text-center text-xs text-gray-400" id="modal-warning">
-                    <i class="fa-solid fa-circle-info"></i> Please ensure you select the correct network to avoid loss of funds.
+                <div class="mt-6 text-center text-xs text-amber-700 font-bold bg-amber-50 py-3 px-4 rounded-xl border border-amber-200" id="modal-warning">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> Asegúrese de enviar a través de la red correcta.
                 </div>
             </div>
         </div>
     </div>
 
     <!-- CERTIFICATE OF INCORPORATION MODAL -->
-    <div id="modal-cert" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 opacity-0 pointer-events-none modal backdrop-blur-sm px-4">
-        <div class="modal-content official-doc border-8 border-double border-gray-300 rounded-lg shadow-2xl max-w-2xl w-full p-8 md:p-12 relative overflow-hidden">
-            <button onclick="closeModal('modal-cert')" class="absolute top-4 right-4 text-gray-500 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modal-cert" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 opacity-0 pointer-events-none modal backdrop-blur-sm px-4">
+        <div class="modal-content official-doc border-8 border-double border-slate-300 rounded-lg shadow-2xl max-w-2xl w-full p-8 md:p-12 relative overflow-hidden">
+            <button onclick="closeModal('modal-cert')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-2xl"><i class="fa-solid fa-xmark"></i></button>
             
-            <div class="text-center font-serif text-gray-800 relative z-10">
-                <div class="flex justify-center mb-4">
+            <div class="text-center font-serif text-slate-800 relative z-10">
+                <div class="flex justify-center mb-6">
                     <!-- Spanish Flag & Emblem Mockup -->
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-8 flex flex-col shadow-sm border border-gray-300">
-                            <div class="h-1/3 bg-red-600"></div>
-                            <div class="h-1/3 bg-yellow-400 relative"></div>
-                            <div class="h-1/3 bg-red-600"></div>
-                        </div>
-                        <i class="fa-solid fa-crown text-4xl text-yellow-600"></i>
+                    <div class="flex items-center gap-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" class="w-20 h-auto shadow-md border border-slate-400"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Escudo_de_Espa%C3%B1a_%28mazonado%29.svg/800px-Escudo_de_Espa%C3%B1a_%28mazonado%29.svg.png" alt="Escudo" class="h-16 drop-shadow-md">
                     </div>
                 </div>
                 <h2 class="text-2xl font-bold uppercase tracking-widest mb-1">Ministerio del Interior</h2>
-                <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-8">Gobierno de España</h3>
+                <h3 class="text-sm uppercase tracking-widest text-slate-500 mb-8">Gobierno de España</h3>
                 
-                <h1 class="text-3xl md:text-4xl font-bold text-black mb-10 border-b-2 border-gray-300 inline-block pb-2">Certificado de Inscripción</h1>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-black mb-10 border-b-2 border-slate-300 inline-block pb-2">Certificado de Inscripción</h1>
                 
-                <p class="text-lg leading-relaxed text-justify mb-8">
+                <p class="text-lg leading-relaxed text-justify mb-8 font-medium">
                     Por el presente documento, se certifica y hace constar oficialmente que la entidad denominada <strong class="text-black text-xl">"FARAH Relief"</strong> ha sido debidamente inscrita en el Registro Nacional de Asociaciones, cumpliendo con la Ley Orgánica 1/2002, de 22 de marzo, reguladora del Derecho de Asociación.
                 </p>
                 
-                <div class="bg-white/50 border border-gray-300 p-4 text-left mb-8 rounded">
-                    <p class="mb-2"><strong>Número Nacional de Registro:</strong> 624591</p>
-                    <p class="mb-2"><strong>Naturaleza:</strong> Organización No Gubernamental (ONG) / Sin Ánimo de Lucro</p>
-                    <p><strong>Fecha de Constitución:</strong> 14 de Febrero de 2021</p>
+                <div class="bg-white/60 border border-slate-300 p-6 text-left mb-8 rounded shadow-inner font-sans">
+                    <p class="mb-3 text-slate-700"><strong>Número Nacional de Registro:</strong> <span class="font-mono font-bold">624591</span></p>
+                    <p class="mb-3 text-slate-700"><strong>Naturaleza:</strong> Organización No Gubernamental (ONG) / Sin Ánimo de Lucro</p>
+                    <p class="text-slate-700"><strong>Fecha de Constitución:</strong> <span class="font-bold">14 de Febrero de 2021</span></p>
                 </div>
 
-                <div class="flex justify-between items-end mt-12">
+                <div class="flex justify-between items-end mt-12 font-sans">
                     <div class="text-left">
                         <div class="stamp mb-2">SELLO<br>OFICIAL<br>2021</div>
-                        <p class="text-sm text-gray-500">Documento Verificado</p>
+                        <p class="text-xs text-slate-500 font-bold uppercase">Documento Verificado</p>
                     </div>
                     <div class="text-center">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Signature_of_John_Hancock.svg" class="h-12 mx-auto mb-2 opacity-70" alt="Signature">
-                        <div class="border-t border-gray-400 w-48 mx-auto"></div>
-                        <p class="text-xs uppercase mt-1">Registrador General</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Signature_of_John_Hancock.svg" class="h-14 mx-auto mb-2 opacity-80" alt="Signature">
+                        <div class="border-t border-slate-400 w-48 mx-auto"></div>
+                        <p class="text-xs uppercase mt-2 font-bold text-slate-600">Registrador General</p>
                     </div>
                 </div>
             </div>
@@ -434,73 +436,81 @@
     </div>
 
     <!-- CIF / TAX DOCUMENT MODAL -->
-    <div id="modal-cif" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 opacity-0 pointer-events-none modal backdrop-blur-sm px-4">
-        <div class="modal-content bg-white border border-gray-300 rounded shadow-2xl max-w-xl w-full p-8 relative font-sans text-gray-800">
-            <button onclick="closeModal('modal-cif')" class="absolute top-4 right-4 text-gray-500 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modal-cif" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 opacity-0 pointer-events-none modal backdrop-blur-sm px-4">
+        <div class="modal-content bg-white border border-slate-300 rounded-xl shadow-2xl max-w-xl w-full p-8 relative font-sans text-slate-800">
+            <button onclick="closeModal('modal-cif')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-2xl"><i class="fa-solid fa-xmark"></i></button>
             
-            <div class="flex justify-between border-b-2 border-blue-800 pb-4 mb-6">
-                <div>
-                    <h2 class="text-xl font-bold text-blue-900">Agencia Tributaria</h2>
-                    <p class="text-xs text-gray-500">Ministerio de Hacienda</p>
+            <div class="flex justify-between border-b-2 border-blue-900 pb-4 mb-6">
+                <div class="flex items-center gap-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Escudo_de_Espa%C3%B1a_%28mazonado%29.svg/800px-Escudo_de_Espa%C3%B1a_%28mazonado%29.svg.png" alt="Escudo" class="h-14">
+                    <div>
+                        <h2 class="text-xl font-black text-blue-900 tracking-tight">Agencia Tributaria</h2>
+                        <p class="text-xs font-bold text-slate-500 uppercase">Ministerio de Hacienda</p>
+                    </div>
                 </div>
-                <div class="text-right">
-                    <p class="font-bold border border-black p-1 px-2">MODELO 036</p>
-                </div>
-            </div>
-
-            <h3 class="text-center text-lg font-bold uppercase mb-6 bg-gray-100 py-2">Tarjeta de Identificación Fiscal</h3>
-
-            <div class="space-y-4 mb-8 text-sm">
-                <div class="flex border-b border-gray-200 pb-2">
-                    <div class="w-1/3 font-bold text-gray-600">NIF/CIF:</div>
-                    <div class="w-2/3 font-mono text-lg font-bold">G-87654321</div>
-                </div>
-                <div class="flex border-b border-gray-200 pb-2">
-                    <div class="w-1/3 font-bold text-gray-600">Razón Social:</div>
-                    <div class="w-2/3">ASOCIACIÓN FARAH RELIEF</div>
-                </div>
-                <div class="flex border-b border-gray-200 pb-2">
-                    <div class="w-1/3 font-bold text-gray-600">Domicilio Fiscal:</div>
-                    <div class="w-2/3">C/ Gran Vía 42, 28013 Madrid, España</div>
-                </div>
-                <div class="flex border-b border-gray-200 pb-2">
-                    <div class="w-1/3 font-bold text-gray-600">Fecha Alta:</div>
-                    <div class="w-2/3">14/02/2021</div>
+                <div class="text-right flex flex-col justify-center">
+                    <p class="font-bold border border-black p-1 px-3 text-sm bg-yellow-100">MODELO 036</p>
                 </div>
             </div>
 
-            <div class="bg-green-50 text-green-800 p-3 text-xs border border-green-200 rounded">
-                <i class="fa-solid fa-check-circle mr-1"></i> La entidad arriba indicada está reconocida como entidad exenta de fines lucrativos según la Ley 49/2002.
+            <h3 class="text-center text-lg font-bold uppercase mb-6 bg-slate-100 py-3 border border-slate-200 rounded text-slate-700">Tarjeta de Identificación Fiscal</h3>
+
+            <div class="space-y-5 mb-8 text-sm">
+                <div class="flex border-b border-slate-200 pb-2">
+                    <div class="w-1/3 font-bold text-slate-500 uppercase">NIF/CIF:</div>
+                    <div class="w-2/3 font-mono text-lg font-black text-slate-900">G-87654321</div>
+                </div>
+                <div class="flex border-b border-slate-200 pb-2">
+                    <div class="w-1/3 font-bold text-slate-500 uppercase">Razón Social:</div>
+                    <div class="w-2/3 font-bold text-base">ASOCIACIÓN FARAH RELIEF</div>
+                </div>
+                <div class="flex border-b border-slate-200 pb-2">
+                    <div class="w-1/3 font-bold text-slate-500 uppercase">Domicilio Fiscal:</div>
+                    <div class="w-2/3 font-medium">C/ Gran Vía 42, 28013 Madrid, España</div>
+                </div>
+                <div class="flex border-b border-slate-200 pb-2">
+                    <div class="w-1/3 font-bold text-slate-500 uppercase">Fecha Alta:</div>
+                    <div class="w-2/3 font-medium">14/02/2021</div>
+                </div>
+            </div>
+
+            <div class="bg-green-50 text-green-800 p-4 border border-green-200 rounded-lg font-medium text-sm flex gap-3 shadow-sm">
+                <i class="fa-solid fa-check-circle text-green-600 text-xl mt-0.5"></i> 
+                <p>La entidad arriba indicada está reconocida como entidad exenta de fines lucrativos según la Ley 49/2002.</p>
             </div>
             
-            <div class="mt-8 text-center text-xs text-gray-400">
-                Documento generado electrónicamente. Código de verificación: 99482A-399B
+            <div class="mt-8 text-center text-xs text-slate-400 font-mono">
+                Documento generado electrónicamente. Código de verificación (CSV): 99482A-399B-FARAH
             </div>
         </div>
     </div>
 
     <!-- Message Box (Instead of Alert) -->
-    <div id="msg-box" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full shadow-xl flex items-center gap-3 z-50">
+    <div id="msg-box" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 z-50 border border-slate-700">
         <i class="fa-solid fa-circle-check text-green-400"></i>
-        <span id="msg-text" class="font-medium">Copied!</span>
+        <span id="msg-text" class="font-bold">Copied!</span>
     </div>
 
     <script>
-        // --- USER CONFIGURATION: PUT YOUR WALLET ADDRESSES & LINKS HERE ---
-        const paymentLinks = {
-            paypal: "https://paypal.me/YourCharityUsername", // PUT YOUR PAYPAL.ME OR DONATION LINK HERE
-            usdt: "0xc9d79ff41cc18bb89dfde9566f019d87a3ac6691",
-            btc:  "bc1qpvmmncla9n6prttw2sq43vrd6umwldsysx3342",
-            eth:  "0xc9d79ff41cc18bb89dfde9566f019d87a3ac6691"
+        // ==========================================================
+        // --- USER CONFIGURATION: PUT YOUR LINKS & WALLETS HERE ---
+        // ==========================================================
+        const config = {
+            // Your PayPal donation link (e.g., https://paypal.me/yourusername)
+            paypal: "https://paypal.me/farahrelief", 
+            
+            // Your Crypto Wallets
+            usdt: "0xc9d79ff41cc18bb89dfde9566f019d87a3ac6691", // USDT (ERC20 Network)
+            btc:  "bc1qpvmmncla9n6prttw2sq43vrd6umwldsysx3342", // Bitcoin (BTC Network)
+            eth:  "0xc9d79ff41cc18bb89dfde9566f019d87a3ac6691"  // Ethereum (ERC20 Network)
         };
-        // ----------------------------------------------------------
+        // ==========================================================
 
         // App State
-        let currentLang = 'en';
+        let currentLang = 'es'; // Default is Spanish
         let currentCryptoTab = 'usdt';
         let qrCodeObj = null;
 
-        // Translations Dictionary
         const translations = {
             en: {
                 heroBadge: "Emergency Response",
@@ -525,14 +535,14 @@
                 customAmount: "I want to enter a custom amount",
                 transparencyTitle: "Our Mission & Transparency",
                 transparencyDesc1: "FARAH Relief was established with a singular mission: to bring hope and tangible assistance to communities devastated by crises. During this catastrophic earthquake in Venezuela, our teams are working tirelessly to provide shelter, food, and protection.",
-                transparencyDesc2: "We believe trust is the foundation of charity. We operate with full transparency. 100% of your crypto and PayPal donations bypass massive bank fees and go straight to our field operations.",
+                transparencyDesc2: "We believe trust is the foundation of charity. We operate with full transparency. Your crypto and PayPal donations bypass massive bank fees and go straight to our field operations.",
                 docSectionTitle: "Officially Registered in Spain",
                 docSectionDesc: "Established on February 14, 2021. Recognized by the Government of Spain as a non-profit humanitarian organization.",
-                btnViewCert: "View Certificate",
-                btnViewCif: "Tax / CIF Form",
-                africaTitle: "Our Broader Impact: Africa",
-                africaDesc: "Beyond emergency disaster relief, FARAH's ongoing core mission focuses on empowering the most vulnerable in Africa. We run extensive programs providing education, nutrition, and psychological support to children in need, and vocational training for single mothers striving to build a secure future for their families.",
-                africaBtn: "Visit Main Website",
+                btnViewCert: "View Registration Certificate",
+                btnViewCif: "View Tax Document",
+                africaTitle: "Our Global Impact: Africa",
+                africaDesc: "Beyond emergency disaster relief, FARAH's ongoing core mission focuses on empowering the most vulnerable in Africa. We run extensive programs providing education, nutrition, and support to children in need, and vocational training for single mothers striving to build a secure future.",
+                africaBtn: "Visit FARAH Main Website",
                 footerText: "&copy; 2026 FARAH Relief Organization. All rights reserved. Registered non-profit (Spain).<br>Supporting Venezuela Earthquake Relief & Global Humanitarian Causes.",
                 modalTitle: "Complete Donation",
                 modalInstFiat: "Option 1: Credit Card / PayPal",
@@ -540,7 +550,7 @@
                 modalOr: "OR",
                 modalInst: "Option 2: Cryptocurrency",
                 qrInst: "Scan with your wallet app",
-                modalWarning: "<i class='fa-solid fa-circle-info'></i> Please ensure you select the correct network to avoid loss of funds.",
+                modalWarning: "<i class='fa-solid fa-triangle-exclamation mr-1'></i> Please ensure you send via the correct network.",
                 msgCopied: "Address copied to clipboard!"
             },
             es: {
@@ -566,14 +576,14 @@
                 customAmount: "Quiero ingresar un monto personalizado",
                 transparencyTitle: "Nuestra Misión y Transparencia",
                 transparencyDesc1: "FARAH Relief se estableció con una misión singular: llevar esperanza y asistencia a las comunidades devastadas por crisis. Durante este catastrófico terremoto en Venezuela, trabajamos sin descanso.",
-                transparencyDesc2: "Creemos que la confianza es la base. Operamos con total transparencia. El 100% de sus donaciones en criptomonedas y PayPal van directo a nuestras operaciones de campo.",
+                transparencyDesc2: "Creemos que la confianza es la base. Operamos con total transparencia. Sus donaciones en criptomonedas y PayPal van directo a nuestras operaciones de campo, evitando tarifas bancarias.",
                 docSectionTitle: "Registrada Oficialmente en España",
                 docSectionDesc: "Establecida el 14 de febrero de 2021. Reconocida por el Gobierno de España como organización humanitaria sin fines de lucro.",
-                btnViewCert: "Ver Certificado",
-                btnViewCif: "Formulario CIF / Impuestos",
+                btnViewCert: "Ver Certificado de Registro",
+                btnViewCif: "Ver Documento Fiscal",
                 africaTitle: "Nuestro Impacto Global: África",
-                africaDesc: "Más allá del socorro en desastres, la misión central de FARAH se enfoca en empoderar a los más vulnerables en África. Ejecutamos programas de educación, nutrición y apoyo psicológico para niños, y capacitación laboral para madres solteras.",
-                africaBtn: "Visitar Sitio Principal",
+                africaDesc: "Más allá del socorro en desastres, la misión central de FARAH se enfoca en empoderar a los más vulnerables en África. Ejecutamos programas de educación, nutrición para niños, y capacitación laboral para madres solteras.",
+                africaBtn: "Visitar Sitio Principal de FARAH",
                 footerText: "&copy; 2026 Organización FARAH Relief. Todos los derechos reservados. ONG registrada (España).<br>Apoyando a las víctimas del terremoto en Venezuela y causas humanitarias.",
                 modalTitle: "Completar Donación",
                 modalInstFiat: "Opción 1: Tarjeta / PayPal",
@@ -581,7 +591,7 @@
                 modalOr: "O",
                 modalInst: "Opción 2: Criptomoneda",
                 qrInst: "Escanee con la app de su billetera",
-                modalWarning: "<i class='fa-solid fa-circle-info'></i> Asegúrese de seleccionar la red correcta para evitar pérdidas de fondos.",
+                modalWarning: "<i class='fa-solid fa-triangle-exclamation mr-1'></i> Asegúrese de enviar a través de la red correcta.",
                 msgCopied: "¡Dirección copiada!"
             },
             fr: {
@@ -606,15 +616,15 @@
                 pkgChildBtn: "Protéger les enfants",
                 customAmount: "Je souhaite saisir un montant personnalisé",
                 transparencyTitle: "Notre Mission & Transparence",
-                transparencyDesc1: "FARAH Relief a été créée avec une mission singulière : apporter de l'espoir et une aide tangible aux communautés dévastées. Lors de ce séisme au Venezuela, nos équipes travaillent sans relâche.",
-                transparencyDesc2: "La confiance est le fondement de la charité. 100% de vos dons en crypto et PayPal évitent les frais bancaires et vont directement à nos opérations sur le terrain.",
+                transparencyDesc1: "FARAH Relief a été créée avec une mission : apporter de l'espoir et une aide tangible. Lors de ce séisme au Venezuela, nos équipes travaillent sans relâche.",
+                transparencyDesc2: "La confiance est le fondement de la charité. Vos dons en crypto et PayPal évitent les frais bancaires et vont directement à nos opérations sur le terrain.",
                 docSectionTitle: "Officiellement enregistrée en Espagne",
-                docSectionDesc: "Créée le 14 février 2021. Reconnue par le gouvernement espagnol comme organisation humanitaire à but non lucratif.",
-                btnViewCert: "Voir le certificat",
-                btnViewCif: "Document Fiscal / CIF",
-                africaTitle: "Notre impact : Afrique",
-                africaDesc: "Au-delà des secours d'urgence, la mission de FARAH se concentre sur l'autonomisation des plus vulnérables en Afrique, en soutenant l'éducation des enfants et les mères célibataires.",
-                africaBtn: "Visiter le site principal",
+                docSectionDesc: "Créée le 14 février 2021. Reconnue par le gouvernement espagnol comme organisation humanitaire.",
+                btnViewCert: "Voir le certificat d'enregistrement",
+                btnViewCif: "Voir le Document Fiscal",
+                africaTitle: "Notre impact global : Afrique",
+                africaDesc: "Au-delà des secours d'urgence, la mission de FARAH se concentre sur l'autonomisation des plus vulnérables en Afrique, en soutenant l'éducation des enfants et la formation des mères célibataires.",
+                africaBtn: "Visiter le site principal de FARAH",
                 footerText: "&copy; 2026 Organisation FARAH Relief. Tous droits réservés. Association (Espagne).",
                 modalTitle: "Finaliser le don",
                 modalInstFiat: "Option 1: Carte / PayPal",
@@ -622,7 +632,7 @@
                 modalOr: "OU",
                 modalInst: "Option 2: Crypto-monnaie",
                 qrInst: "Scannez avec votre application",
-                modalWarning: "<i class='fa-solid fa-circle-info'></i> Assurez-vous de sélectionner le bon réseau.",
+                modalWarning: "<i class='fa-solid fa-triangle-exclamation mr-1'></i> Assurez-vous d'envoyer via le bon réseau.",
                 msgCopied: "Adresse copiée !"
             },
             de: {
@@ -631,53 +641,49 @@
                 heroSubtitle: "Über 17.000 Familien sind obdachlos. Kinder schlafen auf der Straße. Ihre Spende finanziert lebenswichtige Güter.",
                 heroBtn: "Jetzt Spenden <i class='fa-solid fa-arrow-down'></i>",
                 donateTitle: "Wählen Sie Ihren Beitrag",
-                donateSubtitle: "Wählen Sie unten ein symbolisches Paket aus. Die Gelder fließen direkt in den Kauf dieser lebensrettenden Artikel.",
+                donateSubtitle: "Wählen Sie unten ein symbolisches Paket aus. Die Gelder fließen direkt in den Kauf dieser Artikel.",
                 badgeUrgent: "Sehr Dringend",
                 pkgFoodTitle: "Familien-Lebensmittelpaket",
                 pkgFoodDesc: "Bietet verzehrfertige Mahlzeiten, sauberes Wasser und Nahrung für eine 4-köpfige Familie für eine Woche.",
                 pkgFoodBtn: "Nahrung Bereitstellen",
                 pkgTentTitle: "Notunterkunft",
-                pkgTentDesc: "Ein wetterfestes Zelt mit Schlafausrüstung zum Schutz einer Familie, die derzeit auf der Straße lebt.",
+                pkgTentDesc: "Ein wetterfestes Zelt mit Schlafausrüstung zum Schutz einer Familie auf der Straße.",
                 pkgTentBtn: "Unterkunft Bereitstellen",
                 pkgMedTitle: "Medizin- & Hygienekit",
-                pkgMedDesc: "Antibiotika, Hygieneprodukte, Wasserreinigungstabletten und Erste-Hilfe-Materialien zur Vorbeugung von Krankheiten.",
+                pkgMedDesc: "Antibiotika, Hygieneprodukte, Wasserreinigungstabletten und Erste-Hilfe-Materialien.",
                 pkgMedBtn: "Medizinische Hilfe",
                 pkgChildTitle: "Kinderschutz",
-                pkgChildDesc: "Unterstützt sichere Räume für Waisenkinder, Traumaberatung und Bemühungen zur Familienzusammenführung.",
+                pkgChildDesc: "Unterstützt sichere Räume für Waisenkinder, Traumaberatung und Familienzusammenführung.",
                 pkgChildBtn: "Kinder Schützen",
                 customAmount: "Ich möchte einen eigenen Betrag eingeben",
                 transparencyTitle: "Unsere Mission & Transparenz",
-                transparencyDesc1: "FARAH Relief wurde mit einer einzigen Mission gegründet: Gemeinschaften, die von Krisen zerstört wurden, Hoffnung und konkrete Hilfe zu bringen.",
-                transparencyDesc2: "Wir arbeiten mit voller Transparenz. 100 % Ihrer Krypto- und PayPal-Spenden umgehen Bankgebühren und fließen direkt in unsere Einsätze.",
+                transparencyDesc1: "FARAH Relief wurde mit einer einzigen Mission gegründet: Hoffnung und Hilfe zu bringen. Bei diesem Erdbeben in Venezuela arbeiten wir unermüdlich.",
+                transparencyDesc2: "Ihre Krypto- und PayPal-Spenden umgehen Bankgebühren und fließen direkt in unsere Einsätze vor Ort.",
                 docSectionTitle: "Offiziell in Spanien registriert",
-                docSectionDesc: "Gegründet am 14. Februar 2021. Von der spanischen Regierung als humanitäre gemeinnützige Organisation anerkannt.",
-                btnViewCert: "Zertifikat Ansehen",
-                btnViewCif: "Steuer- / CIF-Formular",
+                docSectionDesc: "Gegründet am 14. Februar 2021. Von der spanischen Regierung als gemeinnützig anerkannt.",
+                btnViewCert: "Registrierungszertifikat Ansehen",
+                btnViewCif: "Steuerdokument Ansehen",
                 africaTitle: "Unser globaler Einfluss: Afrika",
-                africaDesc: "Über die Katastrophenhilfe hinaus konzentriert sich die Kernmission von FARAH auf die Stärkung der Schwächsten in Afrika (Kinder und alleinerziehende Mütter).",
-                africaBtn: "Hauptwebsite besuchen",
+                africaDesc: "Darüber hinaus konzentriert sich FARAH auf die Stärkung der Schwächsten in Afrika (Kinder und alleinerziehende Mütter).",
+                africaBtn: "FARAH Hauptwebsite besuchen",
                 footerText: "&copy; 2026 FARAH Relief Organisation. Alle Rechte vorbehalten. Registrierter Verein (Spanien).",
                 modalTitle: "Spende Abschließen",
                 modalInstFiat: "Option 1: Kreditkarte / PayPal",
                 txtPaypalBtn: "Mit PayPal spenden",
                 modalOr: "ODER",
                 modalInst: "Option 2: Kryptowährung",
-                qrInst: "Mit Ihrer Wallet-App scannen",
-                modalWarning: "<i class='fa-solid fa-circle-info'></i> Bitte stellen Sie sicher, dass Sie das richtige Netzwerk auswählen.",
+                qrInst: "Mit Ihrer Wallet scannen",
+                modalWarning: "<i class='fa-solid fa-triangle-exclamation mr-1'></i> Bitte stellen Sie sicher, dass Sie über das richtige Netzwerk senden.",
                 msgCopied: "Adresse kopiert!"
             }
         };
 
-        // --- Core Functions ---
-
         function initApp() {
-            // Setup PayPal link
-            document.getElementById('btn-paypal').href = paymentLinks.paypal;
-
-            // Setup Wallet Fields
-            document.getElementById('wallet-usdt').value = paymentLinks.usdt;
-            document.getElementById('wallet-btc').value = paymentLinks.btc;
-            document.getElementById('wallet-eth').value = paymentLinks.eth;
+            // Setup Links & Wallets from config
+            document.getElementById('btn-paypal').href = config.paypal;
+            document.getElementById('wallet-usdt').value = config.usdt;
+            document.getElementById('wallet-btc').value = config.btc;
+            document.getElementById('wallet-eth').value = config.eth;
 
             // Event Listeners
             document.getElementById('language-select').addEventListener('change', (e) => {
@@ -693,26 +699,27 @@
 
             // Initialize QR Code generator
             qrCodeObj = new QRCode(document.getElementById("qrcode-container"), {
-                width: 150,
-                height: 150,
-                colorDark : "#000000",
+                width: 160,
+                height: 160,
+                colorDark : "#0f172a", // slate-900
                 colorLight : "#ffffff",
                 correctLevel : QRCode.CorrectLevel.M
             });
 
-            // Initial Generate
-            generateQR(paymentLinks.usdt);
+            // Initial UI Setup
+            changeLanguage(currentLang);
+            generateQR(config.usdt);
         }
 
         function changeLanguage(lang) {
             currentLang = lang;
             const dict = translations[lang];
             
-            // Map dictionary keys to element IDs (simple camelCase to kebab-case mapping logic implemented manually for clarity)
+            // Map dictionary keys to element IDs
             document.getElementById('hero-badge').innerHTML = `<span class="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span>${dict.heroBadge}`;
             document.getElementById('hero-title').innerText = dict.heroTitle;
             document.getElementById('hero-subtitle').innerText = dict.heroSubtitle;
-            document.getElementById('hero-btn').innerHTML = dict.heroBtn;
+            document.getElementById('hero-btn').innerHTML = `${dict.heroBtn}`;
             
             document.getElementById('donate-title').innerText = dict.donateTitle;
             document.getElementById('donate-subtitle').innerText = dict.donateSubtitle;
@@ -756,15 +763,13 @@
             document.getElementById('txt-paypal-btn').innerText = dict.txtPaypalBtn;
             document.getElementById('modal-or').innerText = dict.modalOr;
             document.getElementById('modal-instruction').innerText = dict.modalInst;
-            document.getElementById('qr-instruction').innerText = dict.qrInst;
+            document.getElementById('qr-instruction').innerHTML = `<i class="fa-solid fa-mobile-screen mr-1"></i> ${dict.qrInst}`;
             document.getElementById('modal-warning').innerHTML = dict.modalWarning;
         }
 
-        // --- Modal & Payment Logic ---
-
         function openDonationModal(itemName, priceStr) {
-            // Translate item names based on current lang if it matches the default english click
             let displayItem = itemName;
+            // Handle translations for modal title
             if(currentLang !== 'en') {
                 const dict = translations[currentLang];
                 if(itemName === 'Family Food Box') displayItem = dict.pkgFoodTitle;
@@ -777,20 +782,17 @@
             document.getElementById('modal-item-name').innerText = displayItem;
             document.getElementById('modal-item-price').innerText = priceStr === 'Any Amount' ? '' : `$${priceStr}`;
             
-            // Default to USDT tab
-            switchTab('usdt');
+            switchTab('usdt'); // Default crypto tab
             openModal('modal-donate');
         }
 
         function openModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden'; 
         }
 
         function closeModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.remove('active');
+            document.getElementById(id).classList.remove('active');
             document.body.style.overflow = '';
         }
 
@@ -800,19 +802,19 @@
             // Reset tab styles
             ['usdt', 'btc', 'eth'].forEach(t => {
                 const tab = document.getElementById(`tab-${t}`);
-                tab.className = "py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-bold text-sm flex-1 transition-colors";
+                tab.className = "py-3 px-2 sm:px-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-bold text-xs sm:text-sm flex-1 transition-colors";
                 document.getElementById(`panel-${t}`).classList.add('hidden');
             });
             
             // Set active tab styles
             const activeTab = document.getElementById(`tab-${crypto}`);
-            activeTab.className = "py-2 px-4 border-b-2 border-primary text-primary font-bold text-sm flex-1 transition-colors";
+            activeTab.className = "py-3 px-2 sm:px-4 border-b-2 border-primary text-primary font-bold text-xs sm:text-sm flex-1 transition-colors";
             
             // Show active panel
             document.getElementById(`panel-${crypto}`).classList.remove('hidden');
 
-            // Generate QR Code for selected crypto
-            generateQR(paymentLinks[crypto]);
+            // Update QR Code
+            generateQR(config[crypto]);
         }
 
         function generateQR(address) {
@@ -825,13 +827,13 @@
         function copyWallet(cryptoType) {
             const input = document.getElementById(`wallet-${cryptoType}`);
             input.select();
-            input.setSelectionRange(0, 99999); // For mobile devices
+            input.setSelectionRange(0, 99999); // Mobile compatibility
 
             try {
                 document.execCommand('copy');
                 showMessage(translations[currentLang].msgCopied);
             } catch (err) {
-                console.error('Fallback: Oops, unable to copy', err);
+                console.error('Copy failed', err);
             }
         }
 
@@ -839,12 +841,10 @@
             const box = document.getElementById('msg-box');
             document.getElementById('msg-text').innerText = msg;
             box.classList.add('show');
-            setTimeout(() => {
-                box.classList.remove('show');
-            }, 3000);
+            setTimeout(() => box.classList.remove('show'), 3000);
         }
 
-        // Initialize on load
+        // Initialize on page load
         window.onload = initApp;
 
     </script>
